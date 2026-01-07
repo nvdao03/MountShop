@@ -44,8 +44,6 @@ export default function ProductDetail() {
     navigate('/cart')
   }
 
-  console.log(cartList)
-
   if (!product) return null
 
   return (

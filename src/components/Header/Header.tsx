@@ -20,6 +20,8 @@ import Nhasach from '../../assets/imgs/category/nhasach.png'
 import Tuisach from '../../assets/imgs/category/tuisach.png'
 import Dongho from '../../assets/imgs/category/dongho.png'
 import Thoitrang from '../../assets/imgs/category/quan.png'
+import { useTranslation } from 'react-i18next'
+import { locales } from '../../i18n/i18n'
 
 export default function Header() {
   const cartPageProductList = useMatch('/products/cart')
@@ -37,6 +39,8 @@ export default function Header() {
   const { setIsAuthenticated, isAuthenticated, setUserName } = useContext(AppContext)
   const navigate = useNavigate()
 
+  const { i18n } = useTranslation()
+
   const logoutMutation = useMutation({
     mutationFn: () => authApi.logoutAccount(),
     onSuccess: () => {
@@ -46,8 +50,15 @@ export default function Header() {
     }
   })
 
+  // Lấy ra loại ngôn ngữ để hiển thị lên
+  const currentLanguage = locales[i18n.language as 'en' | 'vi']
+
   const handleLogoutMutation = () => {
     logoutMutation.mutate()
+  }
+
+  const changeLanguage = (lng: 'en' | 'vi') => {
+    i18n.changeLanguage(lng)
   }
 
   return (
@@ -91,9 +102,31 @@ export default function Header() {
               ))}
             </div>
           </div>
-
           {/* Active */}
           <div className='flex items-center ml-auto gap-x-4'>
+            {/* Language */}
+            <div className='relative inline-block group'>
+              {/* Nút chính */}
+              <button
+                onClick={() => changeLanguage('vi')}
+                className='flex items-center gap-2 px-4 py-2 border rounded-md bg-white text-gray-700 hover:bg-gray-100'
+              >
+                <span>{currentLanguage}</span>
+              </button>
+              {/* Dropdown hover */}
+              <div className='absolute left-0 mt-2 w-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200'>
+                <div className='bg-white border rounded-md shadow-lg'>
+                  <button onClick={() => changeLanguage('vi')} className='w-full px-4 py-2 text-left hover:bg-gray-100'>
+                    Tiếng Việt
+                  </button>
+                </div>
+                <div className='bg-white border rounded-md shadow-lg'>
+                  <button onClick={() => changeLanguage('en')} className='w-full px-4 py-2 text-left hover:bg-gray-100'>
+                    English
+                  </button>
+                </div>
+              </div>
+            </div>
             <button className='bg-[#EAE9FC] p-2 rounded-[50%]'>
               <img src={Notification} alt='' />
             </button>

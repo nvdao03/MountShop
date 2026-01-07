@@ -7,6 +7,7 @@ import classNames from 'classnames'
 import path from '../../../../constants/path'
 import RatingStar from '../../../../components/RatingStar'
 import { omit } from 'lodash'
+import { useTranslation } from 'react-i18next'
 
 export type QueryConfig = {
   [key in keyof ProductListConfig]: string
@@ -20,6 +21,10 @@ interface CaregoryTypeProps {
 export default function AsideFilter(props: CaregoryTypeProps) {
   const { queryConfig } = props
   const navigate = useNavigate()
+
+  // Nên khai báo namespace muốn sử dụng trong useTranslation
+  // const { t } = useTranslation('home') => đây là dùng cho 1 namespace, còn dưới đây là dùng cho nhiều namespace
+  const { t } = useTranslation(['home'])
 
   const handleRemoveAll = () => {
     navigate({
@@ -50,7 +55,7 @@ export default function AsideFilter(props: CaregoryTypeProps) {
             </g>
           </g>
         </svg>
-        Tất cả danh mục
+        {t('all categories')}
       </Link>
       {/* Row 2 */}
       <div className='bg-gray-300 h-[1px] my-4'></div>
@@ -101,7 +106,7 @@ export default function AsideFilter(props: CaregoryTypeProps) {
             />
           </g>
         </svg>
-        Bộ lọc tìm kiếm
+        {t('filter search')}
       </Link>
       {/* Row 3 */}
       <div className='bg-gray-300 h-[1px] my-4'></div>
