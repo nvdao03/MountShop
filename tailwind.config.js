@@ -2,7 +2,7 @@ const plugin = require('tailwindcss/plugin')
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './node_modules/flowbite/**/*.js'],
   corePlugins: {
     container: false
   },
@@ -27,6 +27,7 @@ export default {
         }
       })
     }),
+    require('flowbite/plugin'),
     require('@tailwindcss/line-clamp')
   ]
 }

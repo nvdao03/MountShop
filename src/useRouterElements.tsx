@@ -1,30 +1,36 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Navigate, Outlet, useRoutes } from 'react-router-dom'
+import { memo, useContext } from 'react'
+
+// Variable
+import path from './constants/path'
+
+// Global State
+import { AppContext } from './contexts/app.context'
+
+// Layouts
+import MainLayout from './layouts/MainLayout'
+import RegisterLayout from './layouts/RegisterLayout'
+
+// Pages
 import ProductList from './pages/ProductList'
 import Login from './pages/Login'
 import Register from './pages/Register'
-import RegisterLayout from './layouts/RegisterLayout'
-import MainLayout from './layouts/MainLayout'
 import Profile from './pages/Profile'
-import { useContext } from 'react'
-import { AppContext } from './contexts/app.context'
-import path from './constants/path'
 import Home from './pages/Home'
 import ProductDetail from './pages/ProductDetail'
 import Cart from './pages/Cart'
 import NotFound from './pages/NotFound'
 
-// Nếu người dùng login thành công thì cho người dùng thao tác tiếp còn ko thì ở nguyên trang login
-function ProtectedRoute() {
+const ProtectedRoute = memo(() => {
   const { isAuthenticated } = useContext(AppContext)
-  return isAuthenticated ? <Outlet /> : <Navigate to='/login' />
-}
+  return isAuthenticated ? <Outlet /> : <Navigate to={path.login} />
+})
 
-// Khi người dùng login rồi thì ko cần cho người dùng vào trang login nữa, nếu người dùng cố vào trang register sẽ cho nó chuyển đến trang home
-// Nếu người dùng login rồi thì cho vào -> còn ko thì cho vào trang list sản phẩm
-function RejectedRoute() {
+const RejectedRoute = memo(() => {
   const { isAuthenticated } = useContext(AppContext)
-  return !isAuthenticated ? <Outlet /> : <Navigate to='/' />
-}
+  return !isAuthenticated ? <Outlet /> : <Navigate to={path.home} />
+})
 
 export default function useRouterElements() {
   const routerElement = useRoutes([
